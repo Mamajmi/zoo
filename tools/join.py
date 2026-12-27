@@ -39,7 +39,7 @@ def fit(plate,tall,side,top,h,x0=None):
         dist=np.arange(n)[::-1] if name=='l' else np.arange(n); w=(.35+.65*np.exp(-(dist/330.)**2))[None,:,None]; Q[:,out]*=1+(k[:,None]-1)*w
         inn=slice(x0,x0+90) if name=='l' else slice(x0+fw-90,x0+fw); Q[:,inn]*=k[:,None]
     info['left']=res; return np.clip(Q,0,255).astype(np.uint8),x0,y0,info
-def feather(fw,side,Wm,x0,w=46,skip=3):
+def feather(fw,side,Wm,x0,w=64,skip=3):
     """how much of the tall picture is seen, across"""
     a=np.ones(fw,np.float32); r=np.clip((np.arange(w+skip)-skip)/w,0,1); r=r*r*(3-2*r)
     if x0>0: a[:w+skip]=r
