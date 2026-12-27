@@ -105,7 +105,7 @@ li:nth-child(even) .animal{transform:translateY(12px)}
 #who{position:absolute;z-index:2;left:0;right:0;top:3.5%;top:max(3.5%,env(safe-area-inset-top));text-align:center;pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.3,1.5,.5,1);opacity:0;transform:translateY(-18px) scale(.92)}
 #who.on{opacity:1;transform:none}
 #who b,#who span{display:block;position:relative}
-#who b::before,#who span::before{content:attr(data-t);position:absolute;left:0;right:0;top:0;z-index:-1;color:var(--navy);-webkit-text-stroke:.16em var(--navy);stroke-linejoin:round}   /* the dark edge is a second copy behind the word: older browsers would paint it over the word */
+#who b::before,#who span::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;right:0;top:0;z-index:-1;color:var(--navy);-webkit-text-stroke:.16em var(--navy);stroke-linejoin:round}   /* the dark edge is a second copy behind the word: older browsers would paint it over the word */
 #who b{font-family:Lalezar,sans-serif;font-weight:400;color:var(--sun);font-size:calc(var(--w)*.165);line-height:1}
 #who span{font-weight:800;font-size:calc(var(--w)*.066);line-height:1.15;direction:ltr}
 #ring{position:absolute;width:0;height:0;opacity:0}
@@ -384,7 +384,7 @@ gl_FragColor=texture2D(s,vec2(o.x,o.y/q));}`;
   const f=k[6]?1.15:1.75,j=beat(t,f*2),j2=beat(t-.07,f*2),r=S(t*f*P),A=k[6]?.017:.027;
   if(k[6])return{z:1.035+.015*S(t*.11*P),l:[[nx,ny,.17,.19,0,-j*A*1.5,.05*r,-.03*(1-j)],[hx,hy,.18,.18,0,-laugh,.045*S(t*.42*P),0],[px,py,.2,.12,0,j*.005,0,0]]};
   return{z:1.06+.045*S(t*.16*P-1.57),l:[[mx,my+.2,.44,.62,.004*r,-j*A,.02*r,0],[hx,hy,.18,.2,.003*r,-j2*.012,-.05*S(t*f*P-.6),0],[nx,ny,.18,.18,0,.007*S(t*f*2*P),.012*r,0]]}}
- function draw(now){raf=requestAnimationFrame(draw);if(!cur||document.hidden)return;const t=(now-t0)/1000,k=cur.k,M=motion(k,cur.h,t),a=Math.min(1,t/.5),C=new Float32Array(N*4),D=new Float32Array(N*4);
+ function draw(){raf=requestAnimationFrame(draw);if(!cur||document.hidden)return;const t=Math.max(0,performance.now()-t0)/1000,k=cur.k,M=motion(k,cur.h,t),a=Math.min(1,t/.5),C=new Float32Array(N*4),D=new Float32Array(N*4);
   M.l.forEach((x,i)=>{C.set([x[0],x[1],x[2],x[3]],i*4);D.set([x[4]*a,x[5]*a,x[6]*a,x[7]*a],i*4)});for(let i=M.l.length;i<N;i++)C.set([9,9,1,1],i*4);
   gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.q,q);gl.uniform4fv(U.c,C);gl.uniform4fv(U.d,D);gl.uniform4f(U.m,.5,cur.cy*q,1+(M.z-1)*a,0);gl.drawArrays(gl.TRIANGLES,0,3)}
  return{
@@ -435,8 +435,8 @@ o=(o-b.xy)*b.zw+.5;o=(o-m.xy)*m.z+m.xy;gl_Position=vec4(o.x*2.-1.,1.-o.y*2.,0.,1
   if(i<0||!L[i])return[.5,.5,1];const g=L[i],p=place(g),z=q>1?Math.min(2.5,Math.max(1.5,.2/g[2])):Math.min(2.3,Math.max(1.4,.2*bh/(g[2]*k0*bw))),lo=place([0,0]),hi=place([1,1]),e=1-1/z;
   return[0,1].map(j=>Math.min((hi[j]-1/z)/e,Math.max(lo[j]/e,(p[j]*z-(j?.4:.5))/(z-1)))).concat(z)}
  function size(){const w=Math.round(Math.min(im.naturalWidth*1.4,2600,bw*Math.min(devicePixelRatio||1,2.6))),h=Math.round(w*bh/bw);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
- function draw(now){
-  raf=requestAnimationFrame(draw);if(document.hidden)return;const t=now/1000,e=Math.min(.1,t-last)||.016;last=t;
+ function draw(){
+  raf=requestAnimationFrame(draw);if(document.hidden)return;const t=performance.now()/1000,e=Math.min(.1,Math.max(.001,t-last));last=t;   /* one clock for everything: the time that a frame is given can lie behind it */
   const k=1-Math.exp(-e*6.5);let still=true;for(let i=0;i<3;i++){if(Math.abs(to[i]-cam[i])>.0004)still=false;cam[i]+=(to[i]-cam[i])*k}
   if(!gl||cv.hidden){im.style.transform=`translate(${cam[0]*bw*(1-cam[2])}px,${cam[1]*bh*(1-cam[2])}px) scale(${cam[2]})`;if(still){cancelAnimationFrame(raf);raf=0}return}
   size();const D=new Float32Array(n*4);
