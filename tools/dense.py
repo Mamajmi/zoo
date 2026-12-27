@@ -7,7 +7,7 @@ PAIRS=dict(d1=('hippo','crocodile'),d2=('camel','gazelle'),d3=('arabian','horse'
  d12=('cow','goat'),d13=('sheep','hen'),d14=('cat','dog'),d15=('turtle','flamingo'),d16=('goose','peacock'),d17=('ladybug','hedgehog'),
  d18=('fox','bear'),d19=('squirrel','raccoon'),d20=('rabbit','hamster'),d21=('penguin','polarbear'),d22=('orca','whale'),d23=('dolphin','fish'))
 CELLS={d:[c for r in zip(*[['f_'+k]+['a_'+n for n in SHEETS[k]] for k in ab]) for c in r] for d,ab in PAIRS.items()}      # row by row: left, right
-CELLS['d5']=['f_zebra','a_elephant_ride','a_zebra_feed','a_gazelle_ride','a_zebra_pat','a_flamingo_ride','a_zebra_ride','a_kangaroo_ride']; CELLS['d24']=['f_elephant','a_penguin_ride']
+CELLS['d5']=['f_zebra','a_elephant_ride','a_gazelle_ride','a_flamingo_ride','a_kangaroo_ride','a_penguin_ride','f_giraffe','f_elephant']
 def xy(i): return X0+(i%2)*(CW+GX),Y0+(i//2)*(CH+GY)
 if __name__=='__main__' and sys.argv[1]=='canvas':
     from canv import place,film
@@ -37,6 +37,6 @@ if __name__=='__main__' and sys.argv[1]=='pack':
             try:
                 if t=='f': v=cv2.VideoCapture(get(f'films/{n}.mp4')); ok,F=v.read(); s,a,h=FILMS[n][:3]; Q,x0,y0,info=fit(p,F,s,a,h); k=n
                 else: k,h=n.rsplit('_',1); T=cv2.imread(get(f'pics/{n}.webp')); T=T if T.shape[1]==1080 else cv2.resize(T,(1080,1912),interpolation=cv2.INTER_CUBIC); Q,x0,y0,info=fit(p,T,'C',*view(k,h))
-                print(' ',c,p.shape[:2],{q:info[q] for q in info if q!='left'},[(q,round(v,1)) for q,v in info['left']]); R.setdefault(k if d not in('d5','d24') else d+'lr'[i%2],[]).append(beside(Q,x0,1080,HT/Q.shape[0]))
+                print(' ',c,p.shape[:2],{q:info[q] for q in info if q!='left'},[(q,round(v,1)) for q,v in info['left']]); R.setdefault(k if d!='d5' else d+'lr'[i%2],[]).append(beside(Q,x0,1080,HT/Q.shape[0]))
             except Exception as e: print(' ',c,'FAILED',repr(e)[:200])
         for k,P in R.items(): w=max(p.shape[1] for p in P); save(k if k[-1] in 'lr' and k[:-1]==d else 'd_'+k,np.vstack([np.pad(p,((0,0),(0,w-p.shape[1]),(0,0))) for p in P]),505000)
