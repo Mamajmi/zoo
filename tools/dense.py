@@ -7,7 +7,7 @@ PAIRS=dict(d1=('hippo','crocodile'),d2=('camel','gazelle'),d3=('arabian','horse'
  d12=('cow','goat'),d13=('sheep','hen'),d14=('cat','dog'),d15=('turtle','flamingo'),d16=('goose','peacock'),d17=('ladybug','hedgehog'),
  d18=('fox','bear'),d19=('squirrel','raccoon'),d20=('rabbit','hamster'),d21=('penguin','polarbear'),d22=('orca','whale'),d23=('dolphin','fish'))
 CELLS={d:[c for r in zip(*[['f_'+k]+['a_'+n for n in SHEETS[k]] for k in ab]) for c in r] for d,ab in PAIRS.items()}      # row by row: left, right
-CELLS['d5']=['f_zebra','a_elephant_ride','a_gazelle_ride','a_flamingo_ride','a_kangaroo_ride','a_penguin_ride','f_giraffe','f_elephant']
+CELLS['d5']=['f_zebra','a_elephant_ride','a_gazelle_ride','a_flamingo_ride','a_kangaroo_ride','a_penguin_ride','f_gazelle','f_giraffe']
 def xy(i): return X0+(i%2)*(CW+GX),Y0+(i//2)*(CH+GY)
 if __name__=='__main__' and sys.argv[1]=='canvas':
     from canv import place,film

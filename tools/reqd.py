@@ -1,13 +1,16 @@
 # requests for the sheets of eight: reqd.py out.json paid|free first_index d1=media_id ...
 import json,sys
-from req import P,N
+from req import P,N,SIDE
 from dense import PAIRS
 W=dict(elephant_ride=('elephant','savanna: '+P['elephant']),gazelle_ride=('gazelle',P['gazelle']),flamingo_ride=('flamingo',P['flamingo']),kangaroo_ride=('kangaroo',P['kangaroo']),penguin_ride=('penguin',P['penguin']))
 who=lambda k:N.get(k,k)
 def text(d):
-    if d=='d5': col="FIRST ROW, left: "+P['zebra']+f"; right: a boy riding on an elephant, {P['elephant']}. SECOND ROW, left: a boy riding on a gazelle, {P['gazelle']}; right: a boy riding on a flamingo, {P['flamingo']}. THIRD ROW, left: a boy riding on a kangaroo, {P['kangaroo']}; right: a boy with a penguin, {P['penguin']}. FOURTH ROW, left: {P['giraffe']}; right: {P['elephant']}. In the first picture of the first row and in both pictures of the fourth row the new parts show only landscape, no animals. "
+    if d=='d5': col="FIRST ROW, left: "+P['zebra']+f"; right: a boy riding on an elephant, {P['elephant']}. SECOND ROW, left: a boy riding on a gazelle, {P['gazelle']}; right: a boy riding on a flamingo, {P['flamingo']}. THIRD ROW, left: a boy riding on a kangaroo, {P['kangaroo']}; right: a boy with a penguin, {P['penguin']}. FOURTH ROW, left: {P['gazelle']}; right: {P['giraffe']}. In the first picture of the first row and in both pictures of the fourth row the new parts show only landscape, no animals. In the left picture of the fourth row the painted part lies at the RIGHT edge of the picture and stays there, in the right picture of the fourth row it lies at the LEFT edge and stays there: do not move the boy towards the middle. "
     else:
         a,b=PAIRS[d]; col=f"LEFT COLUMN, all four pictures: a boy and a {who(a)}. The place: {P[a]}. RIGHT COLUMN, all four pictures: a boy and a {who(b)}. The place: {P[b]}. In the two pictures of the top row the new parts show only landscape, no animals. "
+        for c,k in (('left',a),('right',b)):
+            e={'L':'LEFT','R':'RIGHT'}.get(SIDE[k])
+            if e: col+=f"In the top {c} picture the painted part lies at the {e} edge of the picture and stays exactly there: do not move the boy towards the middle, do not add anything beyond that edge. "
         if 'turtle' in (a,b): col+="In the top left picture the boy lies on his stomach and his legs are cut off at the edge of the painted part: complete his dark blue trousers and white shoes there. "
     return "Reference picture 1 is a sheet with eight wide film pictures: two columns and four rows, separated by narrow black bars. None of them is finished: in each one only a part is painted (at the left, in the middle or at the right), and everything beside it is an empty flat grey area. Finish all eight: replace every grey area with the continuation of the same place, so that each of the eight becomes one complete wide picture, painted from its left bar to its right bar, without any visible seam, border, frame or grey. The painted parts stay exactly as they are, at the same positions and the same sizes: the same little cartoon boy, the same animals, the same faces, the same horizon and sky. "+col+"In the other rows, where the body of the animal or of the boy is cut off at the edge of the painted part, complete it naturally; beyond it there is only landscape. Each picture keeps its own light, colours, sharpness and horizon height. Same bright polished 3D cartoon film style, crisp and detailed. No second boy, no second animal, no other people or animals. The black bars stay exactly where they are. No text, no letters, no logo."
 out,how,i0=sys.argv[1],sys.argv[2],int(sys.argv[3]); R=[]; ids=json.load(open('ids.json'))
