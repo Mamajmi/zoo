@@ -40,7 +40,7 @@ def bars(im):
         p=(Y0+r*(CH+GY)-GY/2)*sy; b=dark(0,40,w-40,p,26*sy) or (int(p-4),int(p+4)); ys.append(b)
     for i in range(8):
         r,c=divmod(i,2); y0,y1=ys[r][1]+2,ys[r+1][0]-2; x=[]
-        for e in (c,c+1): p=(X0+e*(CW+GX)-GX/2)*sx; b=dark(1,y0+20,y1-20,p,(70 if e==1 else 26)*sx) or (int(p-5),int(p+5)); x.append(b)
+        for e in (c,c+1): p=(X0+e*(CW+GX)-GX/2)*sx; b=dark(1,y0+20,y1-20,p,(150 if e==1 else 26)*sx) or (int(p-5),int(p+5)); x.append(b)
         o.append((x[0][1]+3,x[1][0]-3,y0,y1))
     return o
 def lay(cell,tall,top,h):
@@ -48,6 +48,15 @@ def lay(cell,tall,top,h):
     fh,fw=tall.shape[:2]; Hm=round(h*fh); y0=min(round(top*fh),fh-Hm); f=.55; z=f*Hm/cell.shape[0]; gr=lambda a,k: cv2.GaussianBlur(cv2.cvtColor(cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC),cv2.COLOR_BGR2GRAY),(0,0),1.3)
     a,b=gr(tall[y0:y0+Hm],f),gr(cell,z); si=cv2.SIFT_create(6000,contrastThreshold=.02); ka,da=si.detectAndCompute(a,None); kb,db=si.detectAndCompute(b,None); m=[x for x,y in cv2.BFMatcher().knnMatch(da,db,k=2) if x.distance<.78*y.distance]
     A,inl=cv2.estimateAffinePartial2D(np.float32([ka[x.queryIdx].pt for x in m]),np.float32([kb[x.trainIdx].pt for x in m]),method=cv2.RANSAC,ransacReprojThreshold=3.,maxIters=6000,confidence=.999); n=int(inl.sum()); sc=float(np.hypot(A[0,0],A[1,0])); rot=float(np.degrees(np.arctan2(A[1,0],A[0,0])))
+    if n<60 or abs(rot)>.5:                                         # few points: no turning, only place and size
+        pa=np.float64([ka[x.queryIdx].pt for x in m]); pb=np.float64([kb[x.trainIdx].pt for x in m]); D=pb-pa; best=max(range(len(m)),key=lambda i:(np.hypot(*(D-D[i]).T)<8).sum()); t=D[best]; q=1.
+        for lim in (10,7,5,4,4):
+            r=np.hypot(*(pb-pa*q-t).T)<lim
+            if r.sum()<8: break
+            M=np.zeros((2*r.sum(),3)); M[0::2,0]=pa[r][:,0]; M[1::2,0]=pa[r][:,1]; M[0::2,1]=1; M[1::2,2]=1; o=np.linalg.lstsq(M,pb[r].ravel(),rcond=None)[0]
+            if .95<o[0]<1.05: q=float(o[0]); t=o[1:]
+            else: t=(pb[r]-pa[r]*q).mean(0)
+        A=np.float64([[q,0,t[0]],[0,q,t[1]]]); n=int(r.sum()); sc,rot=q,0.
     A=A@np.float64([[f,0,.5*f-.5],[0,f,(.5-y0)*f-.5],[0,0,1]]); A[:]=A/z; A[:,2]+=(.5/z-.5); return A,dict(match=n,of=len(m),scale=round(sc,3),turn=round(rot,2),y0=y0,Hm=Hm)
 if __name__=='__main__' and sys.argv[1]=='pack':
     from pack import get,save
