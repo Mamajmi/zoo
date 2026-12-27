@@ -57,7 +57,7 @@ if __name__=='__main__' and sys.argv[1]=='pack':
                 if t=='f': v=cv2.VideoCapture(get(f'films/{n}.mp4')); ok,T=v.read(); s,top,h=FILMS[n][:3]
                 else: T=cv2.imread(get(f'pics/{n}.webp')); s='C'; top,h=view(k,n.rsplit('_',1)[1])
                 T=T if T.shape[1]==1080 else cv2.resize(T,(1080,1912),interpolation=cv2.INTER_CUBIC); A,info=lay(p,T,top,h); sc=np.hypot(A[0,0],A[1,0]); ph,pw=p.shape[:2]
-                L,Rr=int(-A[0,2]/sc)*-1,int((pw-1-A[0,2])/sc); ya,yb=int(np.ceil(-A[1,2]/sc)),int((ph-1-A[1,2])/sc); ya,yb=max(0,ya),min(1912,yb)      # what the drawing shows, in pixels of the tall picture
+                L,Rr=int(np.ceil(-A[0,2]/sc)),int((pw-1-A[0,2])/sc); ya,yb=int(np.ceil(-A[1,2]/sc)),int((ph-1-A[1,2])/sc); ya,yb=max(0,ya),min(1912,yb)      # what the drawing shows, in pixels of the tall picture
                 if s=='L': L=0
                 if s=='R': Rr=1080
                 P=[]; o=HT/(yb-ya)
