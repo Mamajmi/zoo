@@ -38,6 +38,16 @@ h1 .b{font-size:.76em;margin-top:.24em}
 .sub{font-weight:700;font-size:20px;font-size:clamp(17px,4.7vw,30px);line-height:1.2;margin-top:5px}
 .count{display:inline-flex;align-items:center;margin-top:12px;font-weight:800;font-size:22px;font-size:clamp(20px,5.4vw,30px);line-height:1;direction:ltr}
 .count svg{width:1.35em;height:1.35em;margin-right:7px}
+/* the song of the film: a button beside the count, and a player over the whole page */
+#song{display:flex;align-items:center;width:max-content;margin-top:13px;padding:5px 15px 6px 17px;border-radius:99px;background:var(--sun);color:var(--navy);box-shadow:0 5px 0 #0b143380;transition:transform .12s,box-shadow .12s;text-align:right;position:relative;z-index:1}
+#song:active{transform:translateY(4px);box-shadow:0 1px 0 #0b143380}
+#song svg{width:30px;height:30px;margin-left:9px;flex:none}
+#song b{display:block;font-weight:800;font-size:19px;line-height:1.15}
+#song b span{display:block;font-weight:700;font-size:13px;line-height:1.1;direction:ltr;text-align:right}
+#songbox{position:fixed;left:0;top:0;right:0;bottom:0;z-index:12;background:#0b1433}
+#songbox[hidden]{display:none}
+#songbox video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#0b1433}
+#songoff{position:absolute;z-index:1;width:54px;height:54px;top:12px;top:max(12px,env(safe-area-inset-top));right:12px;right:max(12px,env(safe-area-inset-right))}
 .hadi{position:absolute;left:-22px;bottom:-4px;height:74%;max-height:340px;width:auto}
 .band{position:relative;background:var(--c);color:var(--ink,var(--navy));padding:24px 12px 74px}
 .band::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--eh);background:var(--c);-webkit-mask:var(--edge) 50% 100%/var(--ew) 100% repeat-x;mask:var(--edge) 50% 100%/var(--ew) 100% repeat-x}
@@ -176,6 +186,7 @@ li:nth-child(even) .animal{transform:translateY(12px)}
  .band{padding:30px 24px 92px}.band ul{margin:-13px}.band li{margin:13px}
  .animal{--d:128px}
  .hadi{left:0}
+ #song{display:inline-flex;vertical-align:middle;margin:12px 24px 0 0;padding:7px 18px 8px 22px}#song svg{width:38px;height:38px;margin-left:12px}#song b{font-size:23px}#song b span{font-size:16px}
  .top{height:430px;height:clamp(400px,46vw,470px)}
  #full{display:block;position:absolute;left:-6px;top:0;width:58px;height:58px}
 }
@@ -250,7 +261,7 @@ li:nth-child(even) .animal{transform:translateY(12px)}
 .keys .animal:focus .name,.keys #stage button:focus .round+span{transform:translateY(calc(var(--r)*.05 + 9px))}
 .keys .animal:focus .en{transform:translateY(calc(var(--r)*.05 + 9px))}
 .keys .friends:focus{box-shadow:0 0 0 7px var(--navy),0 0 0 17px var(--sun)}
-.keys #wipe:focus,.keys #full:focus{box-shadow:0 0 0 5px var(--navy),0 0 0 12px var(--sun)}
+.keys #wipe:focus,.keys #full:focus,.keys #song:focus{box-shadow:0 0 0 5px var(--navy),0 0 0 12px var(--sun)}
 .keys #stage button:focus .round,.keys #stage .round:focus{transform:scale(1.1);box-shadow:0 0 0 6px var(--navy),0 0 0 15px var(--sun),0 12px 28px #0008}
 @media(prefers-reduced-motion:reduce){
  #stage.move,#over-pic.move,#crowd.move,#crowd.fade,#real.move{transition-duration:.01s}
@@ -281,6 +292,7 @@ li:nth-child(even) .animal{transform:translateY(12px)}
 <h1><span>هادي</span><span class="b">والحيوانات</span></h1>
 <p class="sub" lang="en" dir="ltr" style="text-align:right">Hadi and the animals</p>
 <p class="count" aria-label="الحيوانات التي قابلها هادي"><svg aria-hidden="true"><use href="#star"/></svg><span><span id="n">0</span> / 48</span></p>
+<button id="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17.5V5.2L20 3v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="5.9" cy="17.8" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="17.4" cy="15.3" rx="3.4" ry="2.8" fill="currentColor"/></svg><b>أغنية هادي<span lang="en">Hadi’s song</span></b></button>
 <img class="hadi" alt="" src="img/hadi.webp">
 <button id="full" class="round" aria-label="ملء الشاشة Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div></header>
@@ -325,6 +337,7 @@ li:nth-child(even) .animal{transform:translateY(12px)}
 <button id="again"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.8 2.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>مرة ثانية<span lang="en">Again</span></span></button>
 </div>
 </div>
+<div id="songbox" hidden><button id="songoff" class="round" aria-label="كل الحيوانات All animals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <script>const INSIDE=false,A=[
 {"id":"owl","ar":"بومة","en":"Owl","x":0.34,"y":0.405,"t":4.3,"film":"ride","k":{"feed":[0.73,0.36,0.37,0.36,0.43,0.39],"pat":[0.76,0.36,0.32,0.38,0.43,0.38],"hug":[0.62,0.33,0.32,0.38,0.45,0.4]},"th":"img/acts/owl.webp","rt":"img/real/owl.webp","f":[0.46,0.18,0.17],"g":[0.597,0.612,0.05],"first":"img/first/owl.webp","mist":"data:image/webp;base64,UklGRi4BAABXRUJQVlA4ICIBAADQBgCdASoSACAAPq1ImUmmJKIhMAwAwBWJbACdMoMlyZOeAc9vZQZEgiXzaD/22INpVdo04Zb2DXeJdwOg7n4A/vMl4/vUjY+2Ve9SctV1eSCvivsdcm85h8Eaq/H/Lpw97RPFzHjO5XzirRgl8Y1qGSQsrUBdAajrzO2QsVzAB0n1aVPrydsH+rySvA2DpwXfi91ou9zV5BAZnIXcGiA+1H3OQKNhavuYkP99x/47jx7VYQhWQ1KisdW5gZj+ylwxmkwpwqPIb7VI7Wo5v0NuzdxGKrjlqODDybrvhOvTvb94PUbTnimXpYZwugXSEqMeolsrp5PT2rm1SE59WpDVJVfN5kIqapo+uaHn5XpUbLQG42CpxUjlPXi+MUbm/wZwAA==","gw":[0.5833,0.5302,0.0231],"small":1,"s":4.4,"c":["#c0504a","#e9a29a"]},
 {"id":"falcon","ar":"صقر","en":"Falcon","x":0.34,"y":0.385,"t":4.5,"film":"ride","k":{"feed":[0.8,0.4,0.45,0.32,0.55,0.4],"pat":[0.72,0.35,0.37,0.35,0.39,0.47],"hug":[0.3,0.385,0.575,0.24,0.45,0.4]},"th":"img/acts/falcon.webp","rt":"img/real/falcon.webp","f":[0.41,0.16,0.17],"g":[0.46,0.235,0.045],"first":"img/first/falcon.webp","mist":"data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAAAwBgCdASoSACAAPrVQokwnJKMiKAqo4BaJaACdMoR6fAPqEiY4tDTAANCv80Pg3BFHYM6QvO+hPfcAAP6TYGgtMmMnVvriJXpq6tBiiqCUzz9amwwn5fBLWRkHBz3pG5tnZ+0Hxnfjv1ilYHBrrS5zm0K+Z6DyjGNHZ+eT7/h7FHcvAM8unkDhn1e9XDyb1AsObKoU135jlt+5X+ENGvwFSbT87jedADmuzXDsZlYNv6ZqmH+P/KESl/Eu6VwK/l+kq1N3tmJBLlsKTb6DWfl3JUCG9TDVNhTruwkF4vcEVHJoXEsydMcznzA/os9g8D3lj9Wab0CxhiQo+FuUBHQgAAA=","gw":[0.6641,0.6224,0.0353],"small":1,"c":["#c0504a","#e9a29a"]},
@@ -684,7 +697,15 @@ function close(){if(!where)return;const el=where==='film'&&cur>=0?B[cur]:friends
  wait(560,()=>{stage.hidden=real.hidden=true;stage.classList.remove('move','all','ph');who.classList.remove('stay');Crowd.stop();crowd.hidden=true;crowd.classList.remove('fade');film.removeAttribute('src');film.load();moving=false;el.focus({preventScroll:true});show();if(party){party=false;stars()}})}
 function leave(){if(moving||!where)return;pop();if(where==='crowd'&&doing)return $('#all').click();if(where==='crowd'&&cur>=0)return pick(-1);
  if(depth){let ok=false;addEventListener('popstate',()=>{ok=true},{once:true});try{history.back()}catch(e){}setTimeout(()=>{if(!ok&&where)close()},260)}else close()}
-addEventListener('popstate',()=>{depth=Math.max(0,depth-1);if(where)close()});
+addEventListener('popstate',()=>{depth=Math.max(0,depth-1);if(songV)songEnd();else if(where)close()});
+/* the film of the song, in a player of its own. An iPhone shows a film without "playsinline" on the whole screen by itself, other phones are asked to */
+let songV=null;const songB=$('#song'),songX=$('#songbox');
+function songEnd(){if(!songV)return;const v=songV;songV=null;v.onended=null;try{v.pause();if(document.fullscreenElement)document.exitFullscreen()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}v.remove();songX.hidden=true;body.classList.remove('playing');songB.focus({preventScroll:true})}
+function songLeave(){if(!songV)return;if(!depth)return songEnd();let ok=false;addEventListener('popstate',()=>{ok=true},{once:true});try{history.back()}catch(e){}setTimeout(()=>{if(!ok)songEnd()},300)}
+if(songB){songB.addEventListener('click',()=>{if(songV||where||moving)return;pop();const v=songV=document.createElement('video');v.controls=true;v.preload='auto';v.poster='img/song.webp';v.src='song.mp4';if(!/iPhone|iPod/.test(navigator.userAgent))v.setAttribute('playsinline','');
+  v.onended=songLeave;v.addEventListener('webkitendfullscreen',songLeave);songX.prepend(v);songX.hidden=false;body.classList.add('playing');push();const p=v.play();if(p)p.catch(()=>{});
+  if(Math.min(innerWidth,innerHeight)<600&&v.requestFullscreen)try{v.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}});
+ $('#songoff').addEventListener('click',()=>{pop();songLeave()})}
 home.addEventListener('click',leave);
 /* nothing may scroll the stage, not even a button that gets the focus */
 for(const e of[stage,frame,crowd])e.addEventListener('scroll',()=>{e.scrollTop=0;e.scrollLeft=0});
@@ -710,8 +731,8 @@ function goTo(b){b.focus({preventScroll:true});const r=b.getBoundingClientRect()
 function step(dx,dy,had){
  const at=document.activeElement;
  if(!where){
-  const L=[full,...B,friends,wipe].filter(there),i=L.indexOf(at);
-  if(i<0||!had){const b=i>=0&&at!==full?at:[...B,friends].find(b=>{const y=mid(b)[1];return y>0&&y<innerHeight});return goTo(b||B[last])}
+  const L=[full,songB,...B,friends,wipe].filter(there),i=L.indexOf(at);
+  if(i<0||!had){const b=i>=0&&at!==full&&at!==songB?at:[...B,friends].find(b=>{const y=mid(b)[1];return y>0&&y<innerHeight});return goTo(b||B[last])}
   if(dx)return L[i-dx]&&goTo(L[i-dx]);                                            /* the page reads from right to left */
   const o=mid(at),R=L.map(b=>[b,(mid(b)[1]-o[1])*dy,Math.abs(mid(b)[0]-o[0])]).filter(x=>x[1]>30);if(!R.length)return;
   const m=Math.min(...R.map(x=>x[1]));return goTo(R.filter(x=>x[1]<m+70).sort((a,b)=>a[2]-b[2])[0][0])}
@@ -724,6 +745,7 @@ function step(dx,dy,had){
  const b=near(at,L,dx,dy);if(b)b.focus({preventScroll:true})}
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;const c=CODE[e.key]||e.keyCode,d=DIR[c],at=document.activeElement;
+ if(songV){if(['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)||c===10009||c===461){e.preventDefault();songLeave()}return}
  if(d){e.preventDefault();const had=byKey;useKeys(true);if(!moving)step(d[0],d[1],had);return}
  if(['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)||c===10009||c===461){if(where){e.preventDefault();leave()}return}
  if(c!==13&&c!==32)return;useKeys(true);

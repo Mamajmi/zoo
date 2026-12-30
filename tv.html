@@ -38,6 +38,9 @@ i{display:block;font-style:normal}
 #go i{position:absolute;left:.3rem;top:.2rem;width:1.4rem;height:1.4rem;padding:.1rem}
 #go b{position:absolute;left:1.7rem;right:.5rem;top:.22rem;font-size:.95rem;line-height:.95rem;font-weight:800}
 #go span{position:absolute;left:1.7rem;right:.5rem;top:1.17rem;font-size:.42rem;line-height:.5rem;font-weight:800}
+#song{position:absolute;right:.3rem;top:.3rem;height:1.16rem;padding:0 .34rem 0 1.14rem;border-radius:.58rem;background:#fff;border:.07rem solid var(--sun);color:var(--navy);direction:rtl}
+#song svg{position:absolute;left:.24rem;top:.13rem;width:.76rem;height:.76rem}
+#song b{display:block;font-weight:800;font-size:.43rem;line-height:.5rem;text-align:right}#song b span{display:block;font-weight:700;font-size:.28rem;line-height:.32rem;direction:ltr;text-align:right}
 #info{position:absolute;left:.15rem;bottom:.08rem;font-size:.16rem;color:#ffffffcc;background:#0b143399;padding:.02rem .1rem;border-radius:.06rem}
 
 /* the animals, twelve on a page */
@@ -103,7 +106,7 @@ i{display:block;font-style:normal}
 
 /* where the pointer or the light of the remote control stands */
 .a:hover .lens,.keys .a:focus .lens{box-shadow:0 0 0 .06rem var(--navy),0 0 0 .18rem var(--sun)}
-#go:hover,.keys #go:focus,#friends:hover,.keys #friends:focus,#full:hover,.keys #full:focus,.turn:hover,.keys .turn:focus,#home:hover,.keys #home:focus,#play:hover,.keys #play:focus,#acts button:hover .ball,.keys #acts button:focus .ball{box-shadow:0 0 0 .06rem var(--navy),0 0 0 .17rem var(--sun)}
+#go:hover,.keys #go:focus,#song:hover,.keys #song:focus,#friends:hover,.keys #friends:focus,#full:hover,.keys #full:focus,.turn:hover,.keys .turn:focus,#home:hover,.keys #home:focus,#play:hover,.keys #play:focus,#acts button:hover .ball,.keys #acts button:focus .ball{box-shadow:0 0 0 .06rem var(--navy),0 0 0 .17rem var(--sun)}
 #acts .now .ball{background:var(--sun)}
 #spots button:hover,.keys #spots button:focus,#spots .sel{border:.09rem solid var(--sun);box-shadow:0 0 0 .04rem var(--navy),inset 0 0 0 .04rem var(--navy)}
 .jungle{--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 46' preserveAspectRatio='none'%3E%3Cpath fill='%231c7348' d='M0 46V30Q10 8 24 4Q28 20 30 28Q40 6 58 0Q60 18 58 28Q74 10 92 8Q90 22 84 30Q102 16 122 18Q116 28 110 32Q132 22 150 30V46z'/%3E%3C/svg%3E")}
@@ -121,6 +124,7 @@ i{display:block;font-style:normal}
 <img alt="" src="img/tv/friends.jpg">
 <h1>هادي والحيوانات<span lang="en">Hadi and the animals</span></h1>
 <button id="go"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><b>ابدأ</b><span lang="en">Start</span></button>
+<button id="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17.5V5.2L20 3v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="5.9" cy="17.8" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="17.4" cy="15.3" rx="3.4" ry="2.8" fill="currentColor"/></svg><b>أغنية هادي<span lang="en">Hadi’s song</span></b></button>
 <p id="info" dir="ltr"></p>
 </div>
 <div id="list" class="screen" hidden>
@@ -264,8 +268,8 @@ function picture(src,wide,then){const my=turn;wideNow=wide;box(pic,wide);let don
  pic.onload=ok;pic.onerror=ok;pic.src=src;pic.hidden=false;if(pic.complete&&pic.naturalWidth)ok();later(2500,ok)}
 
 /* a film: first its picture, then the film as soon as its time really moves. then(true) at its end, then(false) when it does not come */
-let clock=0;
-function stopFilm(){clearInterval(clock);film.onended=film.onerror=null;try{film.pause()}catch(e){}film.hidden=true;if(film.getAttribute('src')){film.removeAttribute('src');try{film.load()}catch(e){}}}
+let clock=0,long=false;
+function stopFilm(){long=false;clearInterval(clock);film.onended=film.onerror=null;try{film.pause()}catch(e){}film.hidden=true;if(film.getAttribute('src')){film.removeAttribute('src');try{film.load()}catch(e){}}}
 function play(files,still,wide,then){
  const my=turn;let k=0,moved=false,over=false,was=-1,idle=0,tries=0;stopFilm();picture(still,wide);
  const end=good=>{if(over||my!==turn)return;over=true;clearInterval(clock);then(good)};
@@ -274,12 +278,12 @@ function play(files,still,wide,then){
  const bad=()=>{if(over||my!==turn)return;if(++tries<=files.length&&!moved){k=(k+1)%files.length;load()}else end(moved)};
  film.onended=()=>{if(my===turn)end(true)};film.onerror=()=>{if(my===turn&&film.getAttribute('src'))bad()};
  playB.onclick=()=>{playB.hidden=true;start()};
- clock=setInterval(()=>{if(my!==turn){clearInterval(clock);return}if(document.hidden||!playB.hidden)return;const t=film.currentTime;
+ clock=setInterval(()=>{if(my!==turn){clearInterval(clock);return}if(document.hidden||!playB.hidden||long&&film.paused&&moved)return;const t=film.currentTime;
   if(t!==was){was=t;idle=0;dots.hidden=true}else idle+=150;
   if(!moved&&t>.05){moved=true;pic.hidden=true}
   if(moved&&film.duration>0&&t>=film.duration-.16)return end(true);
   if(idle>900)dots.hidden=false;
-  if(idle>(moved?6000:9000))bad()},150);
+  if(idle>(moved?6000:9000)*(long?5:1))bad()},150);
  load()}
 
 /* the name and the choices */
@@ -321,15 +325,20 @@ A.forEach((a,i)=>{const b=document.createElement('button'),g=a.g;b.dataset.i=i;b
 
 pic.addEventListener('click',()=>{if(group&&cur>=0&&!doing)leave()});
 
+/* the film of the song: five minutes, so a slow line gets more patience. A click on it stops it, the next one goes on */
+function title(){fresh();stopFilm();cur=-1;group=false;screen('title');light($('#song'))}
+function song(){fresh();stopFilm();cur=-1;doing='';group=false;choices(false);spots.hidden=who.hidden=back.hidden=true;pic.style.transform='';screen('scene');push();
+ play(['song.mp4'],'img/tv/song.jpg',true,good=>{if(good)return title();sorry.hidden=false;later(6000,title)});long=true;light(home)}
+film.addEventListener('click',()=>{if(!long)return;if(film.paused){const p=film.play();if(p&&p.catch)p.catch(()=>{})}else film.pause();playB.hidden=!film.paused});
 /* the buttons */
 const click=(el,f)=>el.addEventListener('click',()=>{pop();f()});
 B.forEach((b,i)=>b.addEventListener('click',()=>{pop();push();arrive(i)}));
 for(const b of acts.querySelectorAll('[data-h]'))click(b,()=>act(b.dataset.h));
 click(next,()=>{const j=nextOne();j<0?friends():arrive(j)});click(again,()=>arrive(cur));click(all,()=>together(-1));
 click($('#friends'),()=>{push();friends()});click($('#prev'),()=>{turnTo(page-1);light()});click($('#more'),()=>{turnTo(page+1);light()});
-click($('#go'),()=>{whole();list();turnTo(0);light()});
-function leave(){if(where!=='scene')return;pop();if(group&&cur>=0)return doing?together(-1):(pic.style.transform=spots.style.transform='',choices(false),cur=-1,who.hidden=true,light(spots.children[0]));list(cur)}
-home.addEventListener('click',()=>{if(where==='scene'){pop();list(cur)}});
+click($('#go'),()=>{whole();list();turnTo(0);light()});click($('#song'),()=>{whole();song()});
+function leave(){if(where!=='scene')return;pop();if(long)return title();if(group&&cur>=0)return doing?together(-1):(pic.style.transform=spots.style.transform='',choices(false),cur=-1,who.hidden=true,light(spots.children[0]));list(cur)}
+home.addEventListener('click',()=>{if(where==='scene'){pop();long?title():list(cur)}});
 /* the whole screen, where the TV's browser allows it */
 const wants=root.requestFullscreen||root.webkitRequestFullscreen,isFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function whole(out){try{const p=isFull()?out&&(document.exitFullscreen||document.webkitExitFullscreen).call(document):wants&&wants.call(root);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
@@ -351,7 +360,7 @@ addEventListener('keydown',e=>{const c=e.keyCode;if(e.ctrlKey||e.altKey||e.metaK
 document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('resize',()=>{fit()});
 fit();stars();turnTo(0);screen('title');light();
-const V=navigator.userAgent,v=r=>(V.match(r)||[,''])[1];$('#info').textContent='TV 19 · '+W+'×'+H+' ×'+(+devicePixelRatio).toFixed(2)+' · '+[v(/(Tizen [\d.]+)/),v(/(Web0S[^;)]*)/),v(/(Chrom(?:e|ium)\/\d+)/)||v(/ (\d+\.\d+\.\d+\.\d+)\//)].filter(Boolean).join(' ');
+const V=navigator.userAgent,v=r=>(V.match(r)||[,''])[1];$('#info').textContent='TV 20 · '+W+'×'+H+' ×'+(+devicePixelRatio).toFixed(2)+' · '+[v(/(Tizen [\d.]+)/),v(/(Web0S[^;)]*)/),v(/(Chrom(?:e|ium)\/\d+)/)||v(/ (\d+\.\d+\.\d+\.\d+)\//)].filter(Boolean).join(' ');
 })();
 </script>
 </body>
