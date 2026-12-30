@@ -702,7 +702,7 @@ addEventListener('popstate',()=>{depth=Math.max(0,depth-1);if(songV)songEnd();el
 let songV=null;const songB=$('#song'),songX=$('#songbox');
 function songEnd(){if(!songV)return;const v=songV;songV=null;v.onended=null;try{v.pause();if(document.fullscreenElement)document.exitFullscreen()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}v.remove();songX.hidden=true;body.classList.remove('playing');songB.focus({preventScroll:true})}
 function songLeave(){if(!songV)return;if(!depth)return songEnd();let ok=false;addEventListener('popstate',()=>{ok=true},{once:true});try{history.back()}catch(e){}setTimeout(()=>{if(!ok)songEnd()},300)}
-if(songB){songB.addEventListener('click',()=>{if(songV||where||moving)return;pop();const v=songV=document.createElement('video');v.controls=true;v.preload='auto';v.poster='img/song.webp';v.src='song.mp4';if(!/iPhone|iPod/.test(navigator.userAgent))v.setAttribute('playsinline','');
+if(songB){songB.addEventListener('click',()=>{if(songV||where||moving)return;pop();const v=songV=document.createElement('video');v.controls=true;v.preload='auto';v.poster='img/song.webp?2';v.src='song.mp4?2';if(!/iPhone|iPod/.test(navigator.userAgent))v.setAttribute('playsinline','');
   v.onended=songLeave;v.addEventListener('webkitendfullscreen',songLeave);songX.prepend(v);songX.hidden=false;body.classList.add('playing');push();const p=v.play();if(p)p.catch(()=>{});
   if(Math.min(innerWidth,innerHeight)<600&&v.requestFullscreen)try{v.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}});
  $('#songoff').addEventListener('click',()=>{pop();songLeave()})}
