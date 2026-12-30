@@ -77,17 +77,19 @@ i{display:block;font-style:normal}
 #who b::before,#who span::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;right:0;top:0;z-index:-1;color:var(--navy);-webkit-text-stroke:.16em var(--navy);stroke-linejoin:round}
 #who b{font-family:Lalezar,'Baloo Bhaijaan 2',sans-serif;font-weight:400;color:var(--sun);font-size:1.25rem;line-height:1}
 #who span{font-weight:800;font-size:.5rem;line-height:1.05;direction:ltr}
+#who.corner{left:.4rem;right:auto}#who.corner b{font-size:1.05rem}#who.corner span{font-size:.42rem}   /* beside a photograph: the one corner where no animal has its head */
 #who,#acts,#home,#wait,#sorry,#play{z-index:3}
 #acts,#shade,#wait{pointer-events:none}#acts button{pointer-events:auto}
 #acts{position:absolute;left:0;right:0;bottom:.22rem;display:flex;justify-content:center}
-#acts button{width:2.25rem;margin:0 .04rem;font-weight:800;font-size:.4rem;line-height:.42rem;text-shadow:0 0 .08rem #0b1433,0 .02rem .05rem #0b1433}
+#acts button{width:2.12rem;margin:0 .02rem;white-space:nowrap;font-weight:800;font-size:.4rem;line-height:.42rem;text-shadow:0 0 .08rem #0b1433,0 .02rem .05rem #0b1433}
+#acts .pic.one{background-size:100% 100%}
 #acts .ball{position:relative;width:1.72rem;height:1.72rem;margin:0 auto .06rem;border-radius:50%;background:#fff;color:var(--navy);padding:.07rem}
 #acts .ball>svg{width:100%;height:100%;padding:.36rem}
 #acts .pic,.face{width:100%;height:100%;border-radius:50%;background-size:400% 100%}
 .face{background-size:600% 200%!important}.face.group{background:url(img/friends.webp) 0 0/100% 100%!important}
 #acts .sun{background:var(--sun)}
 #acts .pic+svg{position:absolute;right:-.1rem;top:-.12rem;width:.72rem;height:.72rem;padding:.13rem;border-radius:50%;background:var(--sun)}
-#acts #next,#acts #all{margin-left:.35rem}#acts #again{margin-right:.35rem}
+#acts #next,#acts #all{margin-left:.24rem}#acts #again{margin-right:.24rem}
 #home{position:absolute;right:.25rem;top:.25rem;width:1.15rem;height:1.15rem;padding:.24rem;border-radius:50%;background:#fff;color:var(--navy)}
 #play{position:absolute;left:50%;top:50%;width:2.6rem;height:2.6rem;margin:-1.3rem;padding:.6rem;border-radius:50%;background:var(--sun);border:.1rem solid #fff;color:var(--navy)}
 #wait{position:absolute;left:0;right:0;top:82%;text-align:center;direction:ltr}
@@ -151,6 +153,7 @@ i{display:block;font-style:normal}
 <button data-h="pat"><i class="ball"><i class="pic" style="background-position:33.333% 0"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5V6.3a1.5 1.5 0 0 1 3 0V11V4.3a1.5 1.5 0 0 1 3 0V11V5.3a1.5 1.5 0 0 1 3 0V12V8.3a1.5 1.5 0 0 1 3 0v6.2c0 4-2.6 6.7-6.3 6.7-2.7 0-4.3-1-5.7-3.1l-3.3-5c-.9-1.5.9-3 2.2-1.8z" fill="currentColor"/></svg></i><span class="w">ربّت<span lang="en">Pat</span></span></button>
 <button data-h="hug"><i class="ball"><i class="pic" style="background-position:66.667% 0"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16 3 12.7 3 9 3 6.2 5.1 4.2 7.7 4.2c1.8 0 3.4.9 4.3 2.4.9-1.5 2.5-2.4 4.3-2.4C18.9 4.2 21 6.2 21 9c0 3.7-3 7-9 11.5z" fill="currentColor"/></svg></i><span class="w">احضن<span lang="en">Hug</span></span></button>
 <button data-h="ride"><i class="ball"><i class="pic" style="background-position:100.000% 0"></i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="3" fill="currentColor"/><path d="M12 9v5M8.2 11.5h7.6M3 20.5c1.2-4.6 4.5-6.5 9-6.5s7.8 1.9 9 6.5" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></i><span class="w" data-ar="اركب" data-en="Ride" data-hand-ar="على يدي" data-hand-en="On my hand" data-top-ar="على كتفي" data-top-en="On my shoulders" data-head-ar="على رأسي" data-head-en="On my head">اركب<span lang="en">Ride</span></span></button>
+<button data-h="real"><i class="ball"><i class="pic one"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 7.2h3l1.6-2.4h6.4l1.6 2.4h3a1.7 1.7 0 0 1 1.7 1.7v8.8a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V8.9a1.7 1.7 0 0 1 1.7-1.7z" fill="currentColor"/><circle cx="12" cy="13.1" r="3.7" fill="#ffc91f"/></svg></i><span class="w">في الواقع<span lang="en">In real life</span></span></button>
 <button id="again"><i class="ball"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.8 2.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>مرة ثانية<span lang="en">Again</span></span></button>
 </div>
 <button id="play" hidden aria-label="شغّل الفيلم Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -231,7 +234,7 @@ document.querySelectorAll('.a').forEach(b=>{B[+b.dataset.i]=b});
 const order=[...document.querySelectorAll('.a')].map(b=>+b.dataset.i);
 let where='title',cur=-1,doing='',group=false,turn=0,page=0,T=[],W=0,H=0,R=1,wideNow=true;
 const later=(ms,f)=>{const my=turn;T.push(setTimeout(()=>{if(my===turn)f()},ms))};
-const fresh=()=>{turn++;T.forEach(clearTimeout);T=[];hush();fx.textContent='';pic.className='';dots.hidden=sorry.hidden=playB.hidden=true;return turn};
+const fresh=()=>{turn++;T.forEach(clearTimeout);T=[];hush();fx.textContent='';pic.className=who.className='';dots.hidden=sorry.hidden=playB.hidden=true;return turn};
 
 /* sizes */
 function box(el,wide){let w=wide?Math.min(W,H*16/9):Math.min(W,H*1080/1912),h=wide?w*9/16:w*1912/1080;w=Math.round(w/2)*2;h=Math.round(h/2)*2;const s=el.style;s.width=w+'px';s.height=h+'px';s.left=Math.round((W-w)/2)+'px';s.top=Math.round((H-h)/2)+'px'}
@@ -283,7 +286,7 @@ function play(files,still,wide,then){
 function say(el,t){el.textContent=t;el.dataset.t=t}
 function name(i,ms){who.hidden=false;say($('#ar'),i<0?'هادي وكل أصدقائه':A[i].ar);say($('#en'),i<0?'Hadi and all his friends':A[i].en);if(ms)later(ms,()=>{who.hidden=true})}
 function choices(on){acts.hidden=!on;shade.hidden=!on;if(!on)return;const a=A[cur];
- for(const b of acts.querySelectorAll('[data-h]')){const h=b.dataset.h;b.querySelector('.pic').style.backgroundImage='url("img/acts/'+a.id+'.webp")';b.classList.toggle('now',h===doing);
+ for(const b of acts.querySelectorAll('[data-h]')){const h=b.dataset.h;b.querySelector('.pic').style.backgroundImage='url("img/'+(h==='real'?'real/':'acts/')+a.id+'.webp")';b.classList.toggle('now',h===doing);
   if(h==='ride'){const s=b.querySelector('.w'),w=['','hand','top','head'][a.small||0];s.firstChild.textContent=w?s.dataset[w+'Ar']:s.dataset.ar;s.lastChild.textContent=w?s.dataset[w+'En']:s.dataset.en}}
  const j=nextOne();next.hidden=group;all.hidden=!group||!doing;again.hidden=group;if(!group){const f=next.querySelector('.face');if(j<0)f.className='face group';else{const l=B[j].querySelector('.lens').style;f.className='face';f.style.backgroundImage='url("'+pages[Math.floor(order.indexOf(j)/12)].dataset.pic+'")';f.style.backgroundPosition=l.backgroundPosition}}
  light(suggest())}
@@ -297,8 +300,9 @@ const last=a=>has(a)?tv(a,'e','.jpg'):still(a,a.film||'end');
 function arrive(i){const my=fresh(),a=A[i];cur=i;doing='';group=false;choices(false);spots.hidden=true;pic.style.transform='';back.src=a.mist;back.hidden=false;screen('scene');name(i,2600);light(home);
  const w=has(a);play(w?[tv(a,'','.mp4')]:['light/'+a.id+'.mp4','films/'+a.id+'.mp4'],w?tv(a,'a','.jpg'):still(a),w,good=>{
   picture(last(a),w,()=>{stopFilm();if(!good){sorry.hidden=false}else if(!met.has(a.id)){met.add(a.id);keep();chime()}name(i);choices(true);ahead(a)})})}
-function ahead(a){let d=200;for(const h of['feed','pat','hug','ride']){later(d,()=>{new Image().src=has(a,h)?tv(a,h,'.jpg'):still(a,h)});d+=500}}
+function ahead(a){let d=200;for(const h of['feed','pat','hug','ride']){later(d,()=>{new Image().src=has(a,h)?tv(a,h,'.jpg'):still(a,h)});d+=500}later(d,()=>{new Image().src='pics/'+a.id+'_real.webp'})}
 function act(h){const i=cur,a=A[i];if(i<0)return;fresh();stopFilm();doing=h;choices(false);who.hidden=true;spots.hidden=true;pic.style.transform='';back.src=a.mist;back.hidden=false;
+ if(h==='real'){who.className='corner';return picture('pics/'+a.id+'_real.webp',true,()=>{name(i);speak(i,1);later(4200,()=>choices(true))})}
  if(has(a,h))return play([tv(a,h,'.mp4')],tv(a,h,'.jpg'),true,good=>{picture(h===a.film?last(a):tv(a,h,'.jpg'),true,()=>{stopFilm();if(!good)sorry.hidden=false;name(i);choices(true)})});
  picture(still(a,h),false,()=>{pic.className='live';sounds[h](a);speak(i);bits(h);later(4000,()=>{pic.className='';name(i);choices(true)})})}
 /* a few hearts, stars or crumbs */
@@ -347,7 +351,7 @@ addEventListener('keydown',e=>{const c=e.keyCode;if(e.ctrlKey||e.altKey||e.metaK
 document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('resize',()=>{fit()});
 fit();stars();turnTo(0);screen('title');light();
-const V=navigator.userAgent,v=r=>(V.match(r)||[,''])[1];$('#info').textContent='TV 18 · '+W+'×'+H+' ×'+(+devicePixelRatio).toFixed(2)+' · '+[v(/(Tizen [\d.]+)/),v(/(Web0S[^;)]*)/),v(/(Chrom(?:e|ium)\/\d+)/)||v(/ (\d+\.\d+\.\d+\.\d+)\//)].filter(Boolean).join(' ');
+const V=navigator.userAgent,v=r=>(V.match(r)||[,''])[1];$('#info').textContent='TV 19 · '+W+'×'+H+' ×'+(+devicePixelRatio).toFixed(2)+' · '+[v(/(Tizen [\d.]+)/),v(/(Web0S[^;)]*)/),v(/(Chrom(?:e|ium)\/\d+)/)||v(/ (\d+\.\d+\.\d+\.\d+)\//)].filter(Boolean).join(' ');
 })();
 </script>
 </body>
