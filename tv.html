@@ -328,7 +328,7 @@ pic.addEventListener('click',()=>{if(group&&cur>=0&&!doing)leave()});
 /* the film of the song: five minutes, so a slow line gets more patience. A click on it stops it, the next one goes on */
 function title(){fresh();stopFilm();cur=-1;group=false;screen('title');light($('#song'))}
 function song(){fresh();stopFilm();cur=-1;doing='';group=false;choices(false);spots.hidden=who.hidden=back.hidden=true;pic.style.transform='';screen('scene');push();
- play(['song.mp4?2'],'img/tv/song.jpg?2',true,good=>{if(good)return title();sorry.hidden=false;later(6000,title)});long=true;light(home)}
+ play(['song.mp4?3'],'img/tv/song.jpg?2',true,good=>{if(good)return title();sorry.hidden=false;later(6000,title)});long=true;light(home)}
 film.addEventListener('click',()=>{if(!long)return;if(film.paused){const p=film.play();if(p&&p.catch)p.catch(()=>{})}else film.pause();playB.hidden=!film.paused});
 /* the buttons */
 const click=(el,f)=>el.addEventListener('click',()=>{pop();f()});
@@ -360,7 +360,7 @@ addEventListener('keydown',e=>{const c=e.keyCode;if(e.ctrlKey||e.altKey||e.metaK
 document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('resize',()=>{fit()});
 fit();stars();turnTo(0);screen('title');light();
-const UA=navigator.userAgent,v=r=>(UA.match(r)||[,''])[1];$('#info').textContent='TV 23 · '+W+'×'+H+' ×'+(+devicePixelRatio).toFixed(2)+' · '+[v(/(Tizen [\d.]+)/),v(/(Web0S[^;)]*)/),v(/(Chrom(?:e|ium)\/\d+)/)||v(/ (\d+\.\d+\.\d+\.\d+)\//)].filter(Boolean).join(' ');
+const UA=navigator.userAgent,v=r=>(UA.match(r)||[,''])[1];$('#info').textContent='TV 24 · '+W+'×'+H+' ×'+(+devicePixelRatio).toFixed(2)+' · '+[v(/(Tizen [\d.]+)/),v(/(Web0S[^;)]*)/),v(/(Chrom(?:e|ium)\/\d+)/)||v(/ (\d+\.\d+\.\d+\.\d+)\//)].filter(Boolean).join(' ');
 })();
 </script>
 </body>
